@@ -1,16 +1,23 @@
-# office_time_tracker
+# Office Time Tracker
 
-A new Flutter project.
+Clock in, clock out, and see whether you're ahead or behind on your hours.
 
-## Getting Started
+The app expects 9 hours on each day you work. Extra time on one day makes up for a short one, and the balance shows where you stand overall. It updates live while you're clocked in.
 
-This project is a starting point for a Flutter application.
+- **Several sessions a day,** including ones that run past midnight.
+- **Forgot to clock in?** Add or edit a session by hand.
+- **Reminders** 10 minutes before you reach 9 hours, 5 minutes before, and when you get there.
+- **History** of every day.
 
-A few resources to get you started if this is your first Flutter project:
+Everything stays on your phone, in an [ObjectBox](https://objectbox.io/) database.
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## Run it
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```bash
+flutter pub get
+flutter run
+```
+
+## How it's built
+
+Flutter and Riverpod. The balance updates every second without reading the database every second: the app loads the total once, then adds the time since. See `time_tracking_provider.dart`.
